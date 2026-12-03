@@ -1,0 +1,35 @@
+$ ./ensure-cluster.sh && kubectl get nodes && ./resilience-test.sh
+
+NAME                                 STATUS   ROLES           AGE   VERSION
+nextwork-eks-cluster-control-plane   Ready    control-plane   73s   v1.31.2
+nextwork-eks-cluster-worker          Ready    <none>          61s   v1.31.2
+nextwork-eks-cluster-worker2         Ready    <none>          61s   v1.31.2
+nextwork-eks-cluster-worker3         Ready    <none>          61s   v1.31.2
+node/nextwork-eks-cluster-control-plane condition met
+node/nextwork-eks-cluster-worker condition met
+node/nextwork-eks-cluster-worker2 condition met
+node/nextwork-eks-cluster-worker3 condition met
+deployment.apps/resilience-demo created
+Waiting for deployment "resilience-demo" rollout to finish: 0 out of 6 new replicas have been updated...
+Waiting for deployment "resilience-demo" rollout to finish: 0 of 6 updated replicas are available...
+Waiting for deployment "resilience-demo" rollout to finish: 1 of 6 updated replicas are available...
+Waiting for deployment "resilience-demo" rollout to finish: 2 of 6 updated replicas are available...
+Waiting for deployment "resilience-demo" rollout to finish: 3 of 6 updated replicas are available...
+Waiting for deployment "resilience-demo" rollout to finish: 5 of 6 updated replicas are available...
+deployment "resilience-demo" successfully rolled out
+Pods per node before:
+      2 nextwork-eks-cluster-worker
+      2 nextwork-eks-cluster-worker2
+      2 nextwork-eks-cluster-worker3
+Stopping node nextwork-eks-cluster-worker ...
+Node status: NotReady
+Waiting for deployment "resilience-demo" rollout to finish: 4 of 6 updated replicas are available...
+Waiting for deployment "resilience-demo" rollout to finish: 5 of 6 updated replicas are available...
+deployment "resilience-demo" successfully rolled out
+Pods per node after:
+      3 nextwork-eks-cluster-worker2
+      3 nextwork-eks-cluster-worker3
+PASS: 6/6 replicas running on surviving nodes; nextwork-eks-cluster-worker after restart: Ready
+Set kubectl context to "kind-nextwork-eks-cluster"
+
+[exit code 0]

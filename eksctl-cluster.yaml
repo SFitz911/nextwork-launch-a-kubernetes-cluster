@@ -1,0 +1,22 @@
+# The eksctl ClusterConfig I actually used on real AWS (2026-12-02). Cost-conscious choices:
+#  - no Kubernetes version pin: eksctl picks a version in STANDARD support (old versions in extended
+#    support cost $0.60/hr for the control plane instead of $0.10/hr)
+#  - NAT Gateway disabled: worker nodes sit in public subnets, so there's no ~$0.045/hr NAT charge
+#  - t3.small nodes: on EKS a t3.micro only fits 4 pods (ENI limit), not enough for system pods + the app
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: nextwork-eks-cluster
+  region: us-east-1
+  tags: {Project: nextwork-launch-a-kubernetes-cluster}
+vpc:
+  nat: {gateway: Disable}
+managedNodeGroups:
+  - name: nextwork-nodegroup
+    instanceType: t3.small
+    desiredCapacity: 3
+    minSize: 1
+    maxSize: 3
+    volumeSize: 20
+    privateNetworking: false
+    tags: {Project: nextwork-launch-a-kubernetes-cluster}
